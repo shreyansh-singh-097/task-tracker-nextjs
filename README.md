@@ -21,4 +21,4 @@ A clean, responsive Task Tracker application built with Next.js App Router to ma
 1. Clone repository:
    bash
 
-   git clone <[YOUR_REPO_URL](https://github.com/shreyansh-singh-097/task-tracker-nextjs/tree/main)>
+   git clone <https://github.com/shreyansh-singh-097/task-tracker-nextjs/tree/main)>
