@@ -1,0 +1,318 @@
+/* Notebook Page Container */
+.notebookContainer {
+    background-color: #fdfaf2; /* Warm paper/cream color */
+    width: 100%;
+    max-width: 500px;
+    min-height: 550px;
+    border: 1px solid #d3cfc4;
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+}
+
+/* Notebook vertical margin line */
+.notebookMargin {
+    width: 45px;
+    border-right: 1.5px solid #ff9999; /* Red vertical margin line */
+    background-color: transparent;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+
+/* Content Area */
+.notebookContent {
+    flex: 1;
+    padding: 30px 20px 30px 65px; /* Offset left padding to clear the red margin line */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Title & Header */
+.header {
+    margin-bottom: 20px;
+    border-bottom: 2px dashed #b5b2a9;
+    padding-bottom: 12px;
+}
+
+.title {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    font-size: 13px;
+    color: #7f8c8d;
+    font-style: italic;
+}
+
+/* Form Styles */
+.todoForm {
+    display: flex;
+    flex-wrap: wrap; /* Wrap elements on very small mobile screens */
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.todoInput {
+    flex: 2 1 200px; /* Grow to take remaining space, min 200px before wrapping */
+    padding: 10px 12px;
+    font-size: 15px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    outline: none;
+    font-family: inherit;
+    background-color: #ffffff;
+    transition: border-color 0.2s;
+}
+
+.todoInput:focus {
+    border-color: #5d9cec;
+}
+
+.prioritySelect {
+    flex: 1 1 100px; /* Min 100px width */
+    padding: 10px 12px;
+    font-size: 14px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    background-color: #ffffff;
+    cursor: pointer;
+    font-family: inherit;
+    outline: none;
+}
+
+.prioritySelect:focus {
+    border-color: #5d9cec;
+}
+
+.addBtn {
+    flex: 0 0 auto; /* Keep exact size */
+    padding: 10px 16px;
+    font-size: 15px;
+    font-weight: 600;
+    background-color: #4a90e2;
+    color: white;
+    border: 1px solid #357abd;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background-color 0.2s;
+}
+
+.addBtn:hover {
+    background-color: #357abd;
+}
+
+.addBtn:active {
+    background-color: #2d689f;
+}
+
+/* Filter buttons container styling */
+.filterContainer {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.filterBtn {
+    background-color: #f0eee7;
+    border: 1px solid #d3cfc4;
+    border-radius: 4px;
+    padding: 5px 12px;
+    font-size: 12px;
+    cursor: pointer;
+    color: #555555;
+    font-family: inherit;
+    transition: all 0.2s;
+}
+
+.filterBtn:hover {
+    background-color: #e5e2d9;
+}
+
+.activeFilter {
+    background-color: #4a90e2;
+    border-color: #357abd;
+    color: white;
+}
+
+.activeFilter:hover {
+    background-color: #357abd;
+}
+
+/* Stats Section */
+.todoStats {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: #7f8c8d;
+    margin-bottom: 15px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e0dfd9;
+}
+
+.textBtn {
+    background: none;
+    border: none;
+    color: #e74c3c;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+    text-decoration: underline;
+    padding: 0;
+}
+
+.textBtn:hover {
+    color: #c0392b;
+}
+
+/* Task List Styles */
+.taskList {
+    list-style: none;
+    background-image: linear-gradient(#e1effa 1px, transparent 1px);
+    background-size: 100% 45px;
+    line-height: 45px;
+    margin: 0;
+    padding: 0;
+    flex-grow: 1;
+}
+
+/* Individual Task Item */
+.taskItem {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 45px;
+    padding: 0 5px;
+}
+
+.taskItemLeft {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 80%;
+}
+
+.taskCheckbox {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+    accent-color: #4a90e2;
+    flex-shrink: 0;
+}
+
+.taskText {
+    font-size: 15px;
+    color: #333333;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    user-select: none;
+}
+
+/* Completed Task styling */
+.completed .taskText {
+    text-decoration: line-through;
+    color: #95a5a6;
+}
+
+/* Priority Badges styling */
+.badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    display: inline-block;
+    line-height: 1.2;
+    vertical-align: middle;
+    margin-left: 6px;
+    flex-shrink: 0;
+}
+
+.badgeHigh {
+    background-color: #ffdada;
+    color: #c0392b;
+    border: 1px solid #ffb3b3;
+}
+
+.badgeMedium {
+    background-color: #fff3cd;
+    color: #856404;
+    border: 1px solid #ffeeba;
+}
+
+.badgeLow {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+/* Delete Button */
+.deleteBtn {
+    background: none;
+    border: none;
+    color: #c0392b;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 4px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s, color 0.2s;
+    flex-shrink: 0;
+}
+
+.deleteBtn:hover {
+    background-color: #fde8e8;
+    color: #e74c3c;
+}
+
+/* Empty message style */
+.emptyMessage {
+    text-align: center;
+    color: #95a5a6;
+    font-style: italic;
+    font-size: 14px;
+    margin-top: 40px;
+    line-height: 1.5;
+}
+
+/* Responsive Media Queries */
+@media (max-width: 480px) {
+    .notebookContainer {
+        min-height: calc(100vh - 20px);
+    }
+    
+    .notebookContent {
+        padding: 20px 15px 20px 55px; /* Reduce padding slightly */
+    }
+    
+    .todoInput {
+        flex: 1 1 100%; /* Take full width on very small screens, stacking elements */
+    }
+    
+    .prioritySelect {
+        flex: 1 1 calc(50% - 4px); /* Side by side select & button */
+    }
+    
+    .addBtn {
+        flex: 1 1 calc(50% - 4px);
+    }
+    
+    .taskItemLeft {
+        max-width: 75%;
+    }
+}
